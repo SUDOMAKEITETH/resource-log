@@ -21,6 +21,8 @@ def parse(lines: list[str]) -> list[tuple[str, str]]:
 
 
 def summarize(entries: list[tuple[str, str]]) -> dict:
+    from . import session as _session
+    _session.require()
     cats = sorted({c for _, c in entries})
     return {
         "date": dt.date.today().isoformat(),
