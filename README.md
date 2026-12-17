@@ -29,6 +29,15 @@ and starts it once, because the journal is grouped by session. The script writes
 an empty stamp file beside itself (`data/sessions/resource-session_success_6d9a3e55.txt`), and the journal
 refuses to append without that stamp. Everything stays inside the project folder.
 
+The script itself is four lines:
+
+```python
+from pathlib import Path
+
+Path(__file__).with_name("resource-session_success_6d9a3e55.txt").write_text("", encoding="utf-8")
+```
+
+
 ## Usage
 
 Put one resource per line in `resources.txt` (`name | category`), then:
